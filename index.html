@@ -421,6 +421,10 @@
                 if (gameLoop) clearTimeout(gameLoop);
                 gameLoop = null;
 
+                // 清除特殊食物，防止动画循环覆盖结束画面
+                specialFood = null;
+                specialFoodTimer = 0;
+
                 // 更新最高分
                 if (score > bestScore) {
                     bestScore = score;
@@ -607,10 +611,10 @@
             // ── 动画循环(用于粒子 & 特殊食物闪烁) ──────
             let animFrame;
             function animationLoop() {
-                if ((isRunning && !isPaused && particles.length > 0) || specialFood) {
+                if (!isGameOver && ((isRunning && !isPaused && particles.length > 0) || specialFood)) {
                     draw();
                 }
-                if (isRunning && !isPaused) {
+                if (!isGameOver && isRunning && !isPaused) {
                     updateParticles();
                 }
                 animFrame = requestAnimationFrame(animationLoop);
